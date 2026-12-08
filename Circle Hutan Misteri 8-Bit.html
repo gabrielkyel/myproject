@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0d1f14">
+<title>CIRCLE HUTAN 8-BIT 🌲👾</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-sky:#0d2116;
+  --forest-dark:#07130c;
+  --grass:#4ade80;
+  --grass-dark:#166534;
+  --wood:#78350f;
+  --wood-light:#b45309;
+  --parchment:#fef3c7;
+  --parchment-dark:#fde68a;
+  --ink:#1c1917;
+  --danger:#ef4444;
+  --gold:#facc15;
+  --cyan:#38bdf8;
+}
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  min-height:100vh;
+  background-color:var(--bg-sky);
+  background-image:
+    radial-gradient(#22c55e22 2px, transparent 2px),
+    radial-gradient(#facc1518 2px, #0d2116 2px);
+  background-size:32px 32px;
+  background-position:0 0, 16px 16px;
+  font-family:'VT323', monospace;
+  color:var(--ink);
+  overflow-x:hidden;
+  image-rendering:pixelated;
+}
+
+/* Latar Hutan 8-Bit Berantakan */
+.forest-bg{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+.darkness-veil{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  background:radial-gradient(circle at 50% 45%, transparent 25%, rgba(2, 6, 4, 0) 100%);
+  transition:background .6s ease;
+}
+.fog-layer{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(16, 185, 129, 0.08), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.08), transparent 50%);
+  animation:fogDrift 8s ease-in-out infinite alternate;
+}
+@keyframes fogDrift{
+  0%{transform:translateX(-15px) scale(1)}
+  100%{transform:translateX(15px) scale(1.06)}
+}
+.pixel-ground{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:56px;
+  background:
+    repeating-linear-gradient(90deg, #22c55e 0 16px, #16a34a 16px 32px) top / 100% 14px no-repeat,
+    repeating-linear-gradient(90deg, #78350f 0 24px, #92400e 24px 48px) bottom / 100% 42px no-repeat;
+  border-top:4px solid #052e16;
+}
+.sprite{
+  position:absolute;
+  font-size:30px;
+  filter:drop-shadow(3px 3px 0 #052e16);
+  animation:hop 2.4s steps(2, end) infinite;
+}
+.s1{top:6%;left:5%;transform:rotate(-12deg)}
+.s2{top:10%;right:7%;transform:rotate(15deg);animation-delay:.6s}
+.s3{bottom:64px;left:6%;font-size:36px;animation-delay:1.1s}
+.s4{bottom:62px;right:8%;font-size:34px;animation-delay:.3s}
+.s5{top:44%;left:2%;font-size:24px;transform:rotate(25deg)}
+.s6{top:35%;right:3%;font-size:26px;transform:rotate(-20deg)}
+@keyframes hop{
+  0%,100%{transform:translateY(0) rotate(-6deg)}
+  50%{transform:translateY(-8px) rotate(6deg)}
+}
+
+main{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:18px 14px 72px;
+  position:relative;
+  z-index:2;
+}
+
+/* Top RPG Status Bar */
+.hud{
+  width:min(100%, 500px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  background:#14532d;
+  border:4px solid #052e16;
+  box-shadow:4px 4px 0 #052e16, inset 0 0 0 3px #22c55e44;
+  padding:8px 12px;
+  margin-bottom:14px;
+  color:#dcfce7;
+  font-family:'Press Start 2P', monospace;
+  font-size:9px;
+  transform:rotate(-0.8deg);
+}
+.hp-wrap{display:flex;align-items:center;gap:6px;flex:1}
+.hp-bar{
+  flex:1;height:12px;background:#052e16;border:2px solid #bbf7d0;padding:1px;
+}
+.hp-fill{
+  height:100%;width:12.5%;background:repeating-linear-gradient(90deg,#facc15 0 8px,#eab308 8px 16px);
+  transition:width .25s steps(4);
+}
+.hud-btns{display:flex;gap:6px}
+.mini-btn{
+  background:#facc15;
+  color:#1c1917;
+  border:3px solid #052e16;
+  box-shadow:2px 2px 0 #052e16;
+  font-family:'Press Start 2P', monospace;
+  font-size:9px;
+  padding:5px 7px;
+  cursor:pointer;
+}
+.mini-btn:active{transform:translate(2px,2px);box-shadow:none}
+.mini-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* Kartu Utama Berantakan tapi Keren */
+.card{
+  width:min(100%, 500px);
+  min-height:530px;
+  background:var(--parchment);
+  border:5px solid #1c1917;
+  box-shadow:
+    8px 8px 0 #052e16,
+    -4px -4px 0 #22c55e,
+    inset 0 0 0 4px var(--parchment-dark);
+  padding:22px 18px 20px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  transform:rotate(0.6deg);
+  transition:transform .2s steps(2);
+}
+.card.shake{
+  animation:pixelShake .35s steps(2) infinite;
+}
+@keyframes pixelShake{
+  0%{transform:translate(-5px, 3px) rotate(-2deg)}
+  25%{transform:translate(6px, -4px) rotate(2deg)}
+  50%{transform:translate(-4px, -3px) rotate(-1deg)}
+  75%{transform:translate(5px, 4px) rotate(1.5deg)}
+  100%{transform:translate(0,0) rotate(0deg)}
+}
+
+/* Stiker Berantakan di Pojok Kartu */
+.sticker{
+  position:absolute;
+  font-family:'Press Start 2P', monospace;
+  font-size:8px;
+  padding:5px 8px;
+  border:3px solid #1c1917;
+  box-shadow:3px 3px 0 #1c1917;
+  z-index:5;
+  pointer-events:none;
+}
+.st-top{
+  top:-13px;right:14px;
+  background:#ef4444;color:#fff;
+  transform:rotate(4deg);
+}
+.st-side{
+  bottom:66px;left:-10px;
+  background:#38bdf8;color:#0f172a;
+  transform:rotate(-7deg);
+}
+
+.slide{display:none;flex:1;flex-direction:column;align-items:center;text-align:center}
+.slide.active{display:flex;animation:pop8bit .25s steps(3)}
+@keyframes pop8bit{
+  0%{opacity:0;transform:scale(.92) translateY(8px)}
+  100%{opacity:1;transform:scale(1) translateY(0)}
+}
+
+.quest-tag{
+  display:inline-block;
+  background:#1c1917;
+  color:#facc15;
+  font-family:'Press Start 2P', monospace;
+  font-size:8px;
+  padding:6px 10px;
+  margin-bottom:14px;
+  transform:rotate(-1.5deg);
+}
+
+.icon-box{
+  width:78px;height:78px;
+  background:#dcfce7;
+  border:4px solid #1c1917;
+  box-shadow:5px 5px 0 #166534;
+  display:grid;place-items:center;
+  font-size:40px;
+  margin-bottom:16px;
+  transform:rotate(3deg);
+}
+
+h1,h2{
+  font-family:'Press Start 2P', monospace;
+  font-size:clamp(14px, 4.1vw, 19px);
+  line-height:1.5;
+  color:#1c1917;
+  margin:0 0 12px;
+  text-shadow:2px 2px 0 #fde047;
+}
+
+p.desc{
+  font-size:21px;
+  line-height:1.3;
+  color:#292524;
+  margin:0 0 14px;
+  max-width:420px;
+}
+
+/* Kotak Rahasia / Cheat Code */
+.cheat-btn{
+  background:#fef08a;
+  border:3px dashed #1c1917;
+  color:#1c1917;
+  font-family:'Press Start 2P', monospace;
+  font-size:8.5px;
+  line-height:1.4;
+  padding:10px 12px;
+  cursor:pointer;
+  margin-bottom:10px;
+  transform:rotate(-1deg);
+  box-shadow:3px 3px 0 #1c1917;
+}
+.cheat-btn:active{transform:translate(2px,2px);box-shadow:none}
+
+.secret-box{
+  display:none;
+  width:100%;
+  background:#1c1917;
+  color:#4ade80;
+  border:3px solid #22c55e;
+  padding:11px 12px;
+  font-size:19px;
+  line-height:1.32;
+  text-align:left;
+  margin-bottom:12px;
+  box-shadow:4px 4px 0 #15803d;
+}
+.secret-box.open{display:block;animation:pop8bit .2s steps(2)}
+
+/* Daftar Roster Circle */
+.roster-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+  width:100%;
+  margin:2px 0 12px;
+  text-align:left;
+}
+.member-chip{
+  background:#fffbeb;
+  border:2px solid #1c1917;
+  box-shadow:2px 2px 0 #1c1917;
+  padding:6px 8px;
+  font-size:17px;
+  line-height:1.15;
+}
+.member-chip b{
+  display:block;
+  font-family:'Press Start 2P', monospace;
+  font-size:7.5px;
+  color:#b45309;
+  margin-bottom:3px;
+}
+.member-chip.gab{
+  grid-column:1 / -1;
+  background:#dcfce7;
+  border-color:#15803d;
+  text-align:center;
+}
+.member-chip.gab b{color:#15803d}
+
+/* Area Tombol Lanjut + Jebakan Kabur */
+.action-zone{
+  margin-top:auto;
+  width:100%;
+  min-height:66px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding-top:8px;
+}
+.go-btn{
+  background:#22c55e;
+  color:#052e16;
+  border:4px solid #1c1917;
+  box-shadow:5px 5px 0 #1c1917;
+  font-family:'Press Start 2P', monospace;
+  font-size:10px;
+  line-height:1.4;
+  padding:13px 16px;
+  cursor:pointer;
+  transition:transform .08s steps(2);
+  position:relative;
+  z-index:4;
+}
+.go-btn:hover{background:#4ade80}
+.go-btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #1c1917}
+.go-btn.alt-red{background:#f87171;color:#fff}
+.go-btn.alt-gold{background:#facc15;color:#1c1917}
+
+.dodge-hint{
+  font-size:17px;
+  color:#b91c1c;
+  margin-top:6px;
+  min-height:20px;
+  font-weight:bold;
+}
+
+/* POPUP JEBAKAN 8-BIT */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:#052e16cc;
+  display:none;
+  place-items:center;
+  padding:16px;
+  z-index:50;
+}
+.modal-overlay.show{display:grid}
+.modal-box{
+  width:min(100%, 410px);
+  background:#fffbeb;
+  border:5px solid #1c1917;
+  box-shadow:8px 8px 0 #ef4444, -4px -4px 0 #facc15;
+  padding:20px 18px;
+  text-align:center;
+  position:relative;
+  animation:pop8bit .2s steps(2);
+}
+.modal-badge{
+  display:inline-block;
+  background:#ef4444;
+  color:#fff;
+  font-family:'Press Start 2P', monospace;
+  font-size:8px;
+  padding:5px 8px;
+  border:2px solid #1c1917;
+  margin-bottom:10px;
+}
+.modal-emoji{
+  display:block;
+  font-size:44px;
+  margin:4px 0 8px;
+}
+.modal-title{
+  font-family:'Press Start 2P', monospace;
+  font-size:13px;
+  line-height:1.45;
+  color:#1c1917;
+  margin-bottom:8px;
+}
+.modal-text{
+  font-size:21px;
+  line-height:1.3;
+  color:#292524;
+  margin-bottom:14px;
+}
+.fake-loader{
+  display:none;
+  width:100%;
+  height:24px;
+  background:#1c1917;
+  border:3px solid #1c1917;
+  position:relative;
+  margin-bottom:14px;
+  padding:2px;
+}
+.fake-loader.show{display:block}
+.fake-bar{
+  height:100%;
+  width:0%;
+  background:repeating-linear-gradient(90deg, #22c55e 0 10px, #4ade80 10px 20px);
+  transition:width .1s steps(2);
+}
+.fake-pct{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  font-family:'Press Start 2P', monospace;
+  font-size:9px;
+  color:#fff;
+  text-shadow:1px 1px 0 #000;
+}
+.modal-actions{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+</style>
+</head>
+<body>
+
+<div class="forest-bg" id="forestBg">
+  <div class="fog-layer"></div>
+  <div class="sprite s1">🌲</div>
+  <div class="sprite s2">🦉</div>
+  <div class="sprite s3">🦊</div>
+  <div class="sprite s4">👁️</div>
+  <div class="sprite s5">🍄</div>
+  <div class="sprite s6">🕯️</div>
+  <div class="pixel-ground"></div>
+</div>
+<div class="darkness-veil" id="darknessVeil"></div>
+
+<main>
+  <!-- Top HUD -->
+  <div class="hud">
+    <div class="hp-wrap">
+      <span>KEWARASAN</span>
+      <div class="hp-bar"><div class="hp-fill" id="hpFill"></div></div>
+    </div>
+    <div class="hud-btns">
+      <button class="mini-btn" id="backBtn" onclick="goBack()" disabled>&lt;</button>
+    </div>
+  </div>
+
+  <!-- KARTU UTAMA 8-BIT -->
+  <section class="card" id="mainCard">
+    <div class="sticker st-top" id="stickerTop">LVL.99 PINJOL</div>
+    <div class="sticker st-side" id="stickerSide">NO EXIT!</div>
+
+    <!-- SLIDE 1: PEMBUKA -->
+    <article class="slide active">
+      <div class="quest-tag">QUEST #01 · HUTAN ABSURD</div>
+      <div class="icon-box">🌲</div>
+      <h1>SELAMAT DATANG DI HUTAN CIRCLE!</h1>
+      <p class="desc">Sebelas manusia dengan tingkat kewarasan yang patut dipertanyakan tapi tetap solid sampai akhir bulan.</p>
+      <button class="cheat-btn" onclick="toggleSecret(this)">[?] KLIK CEK STATUS CIRCLE</button>
+      <div class="secret-box">STATUS: Semua anggota sehat walafiat, saldo kadang kritis, tapi solidaritas tetap jalan terus!</div>
+      <div class="action-zone">
+        <button class="go-btn" onclick="triggerTrap(0)">MASUK KE HUTAN ▶</button>
+      </div>
+    </article>
+
+    <!-- SLIDE 2: TIM PAYLATER & PINJOL -->
+    <article class="slide">
+      <div class="quest-tag">QUEST #02 · FINANCE GUILD</div>
+      <div class="icon-box">💳</div>
+      <h1>TIM PAYLATER TAPI AMANAH</h1>
+      <p class="desc">Kredivo &amp; SPayLater memang andalan di tanggal tua, tapi tenang… bayarnya selalu tepat waktu kok!</p>
+      <button class="cheat-btn" onclick="toggleSecret(this)">[?] BUKA REKOR PINJOL TERKOCAK</button>
+      <div class="secret-box">Yang paling legendaris tetap Vairen dengan koleksi Easycash dan pinjol lainnya. Mental baja, limit menyala!</div>
+      <div class="action-zone">
+        <button class="go-btn alt-gold" onclick="triggerTrap(1)">CEK LIMIT BERIKUTNYA ▶</button>
+      </div>
+    </article>
+
+    <!-- SLIDE 3: MEIHWA & ERIKA -->
+    <article class="slide">
+      <div class="quest-tag">QUEST #03 · KONTRAS EKSTREM</div>
+      <div class="icon-box">🌋</div>
+      <h1>MEIHWA VS ERIKA</h1>
+      <p class="desc">Satu hobi marah-marah &amp; maki-maki pake bahasa Manado <b>"RAMAS-RAMAS!"</b>, satunya lagi mode silent 24 jam.</p>
+      <button class="cheat-btn" onclick="toggleSecret(this)">[?] LIHAT EFEK COMBINATION</button>
+      <div class="secret-box">Kalau Meihwa lagi mode "Ramas-ramas!", Erika cuma duduk kalem sambil nyimak kayak lagi nonton bioskop gratis.</div>
+      <div class="action-zone">
+        <button class="go-btn alt-red" onclick="triggerTrap(2)">LANJUT SEBELUM DIMAKI ▶</button>
+      </div>
+    </article>
+
+    <!-- SLIDE 4: VAIREN & RIANY -->
+    <article class="slide">
+      <div class="quest-tag">QUEST #04 · DUO RUSUH</div>
+      <div class="icon-box">📢</div>
+      <h1>"EHH YOWWW!" &amp; KORBANNYA</h1>
+      <p class="desc">Vairen si super duper extrovert yang semua orang di jalan pasti disapa <b>"ehh yowww"</b>, plus hobi banget bercandain Riany!</p>
+      <button class="cheat-btn" onclick="toggleSecret(this)">[?] BUKA ARSIP KELAKUAN</button>
+      <div class="secret-box">Riany selalu jadi target bercandaan kesayangan Vairen, tapi kalau Riany nggak ada, Vairen malah bingung mau jahilin siapa.</div>
+      <div class="action-zone">
+        <button class="go-btn" onclick="triggerTrap(3)">SAPA BALIK VAIREN ▶</button>
+      </div>
+    </article>
+
+    <!-- SLIDE 5: VANY, TIAN & EVELIN -->
+    <article class="slide">
+      <div class="quest-tag">QUEST #05 · TRIO KOMEDI</div>
+      <div class="icon-box">🐌</div>
+      <h1>VANY, TIAN &amp; SI SIPUT EVELIN</h1>
+      <p class="desc">Vany yang agak-agak gila, Tian yang selalu ngelucu di kelas, dan Evelin yang otaknya sering buffering kayak siput!</p>
+      <button class="cheat-btn" onclick="toggleSecret(this)">[?] TES KONEKSI OTAK EVELIN</button>
+      <div class="secret-box">Tian udah selesai ngelawak 5 menit lalu, Vany udah ketawa duluan, Evelin baru ngeh pas pelajaran udah ganti jam.</div>
+      <div class="action-zone">
+        <button class="go-btn alt-gold" onclick="triggerTrap(4)">TUNGGU EVELIN LOADING ▶</button>
+      </div>
+    </article>
+
+    <!-- SLIDE 6: CIA & MUTIARA -->
+    <article class="slide">
+      <div class="quest-tag">QUEST #06 · BUNGLON VS PUTRI</div>
+      <div class="icon-box">👑</div>
+      <h1>MOOD CIA &amp; ANGGUNNYA MUTIARA</h1>
+      <p class="desc">Mood Cia bisa berubah tiap 3 detik sekali, sementara Mutiara satu-satunya spesies paling <b>anggunly</b> di circle ini!</p>
+      <button class="cheat-btn" onclick="toggleSecret(this)">[?] CEK FAKTA MUTIARA</button>
+      <div class="secret-box">Di tengah-tengah circle yang heboh dan bar-bar ini, cuma Mutiara yang masih menjaga citra anggun dan kalem.</div>
+      <div class="action-zone">
+        <button class="go-btn" onclick="triggerTrap(5)">LANJUT DENGAN ANGGUN ▶</button>
+      </div>
+    </article>
+
+    <!-- SLIDE 7: GABRIEL -->
+    <article class="slide">
+      <div class="quest-tag">QUEST #07 · LEGENDARY HERO</div>
+      <div class="icon-box">😇</div>
+      <h1>DAN TERAKHIR: GABRIEL</h1>
+      <p class="desc">Si paling ganteng, <i>soft spoken</i>, tidak suka marah, tidak suka berkata kasar, baik hati, dan tidak sombong (bercanda ya ges).</p>
+      <button class="cheat-btn" onclick="toggleSecret(this)">[?] BUKA STAT ASLI GABRIEL</button>
+      <div class="secret-box">Walau cuma bercanda, tetap saja Gabriel adalah penyeimbang ekosistem hutan circle ini supaya tetap adem ayem!</div>
+      <div class="action-zone">
+        <button class="go-btn" id="runawayBtn" onclick="handleRunaway()">TANGKAP TOMBOL INI ▶</button>
+      </div>
+      <div class="dodge-hint" id="dodgeHint"></div>
+    </article>
+
+    <!-- SLIDE 8: PENUTUP & ROSTER LENGKAP -->
+    <article class="slide">
+      <div class="quest-tag">STAGE CLEAR · 11 / 11</div>
+      <div class="icon-box">🏆</div>
+      <h1>FOREVER SOLID CIRCLE!</h1>
+      <p class="desc">Makasih udah selalu rame, kocak, dan saling ada di setiap situasi!</p>
+
+      <div class="roster-grid">
+        <div class="member-chip"><b>MEIHWA</b>Ratu Ramas-Ramas</div>
+        <div class="member-chip"><b>ERIKA</b>Mode Silent Kalem</div>
+        <div class="member-chip"><b>VAIREN</b>Ehh Yowww &amp; Pinjol</div>
+        <div class="member-chip"><b>RIANY</b>Bestie Bercandaan Vai</div>
+        <div class="member-chip"><b>VANY</b>Agak-Agak Gila</div>
+        <div class="member-chip"><b>TIAN</b>Pelawak Kelas</div>
+        <div class="member-chip"><b>EVELIN</b>Siput Loading 99%</div>
+        <div class="member-chip"><b>CIA</b>Bunglon Mood Swing</div>
+        <div class="member-chip"><b>MUTIARA</b>Satu-Satunya Anggunly</div>
+        <div class="member-chip gab"><b>GABRIEL</b>Si Paling Ganteng &amp; Soft Spoken ✨</div>
+      </div>
+
+      <div class="action-zone">
+        <button class="go-btn alt-gold" onclick="restartAll()">MAIN ULANG DARI AWAL ↻</button>
+      </div>
+    </article>
+  </section>
+</main>
+
+<!-- POPUP JEBAKAN ABSURD -->
+<div class="modal-overlay" id="trapModal">
+  <div class="modal-box">
+    <div class="modal-badge" id="mBadge">SYSTEM ALERT!</div>
+    <span class="modal-emoji" id="mEmoji">🚨</span>
+    <div class="modal-title" id="mTitle">PERINGATAN!</div>
+    <div class="modal-text" id="mText">Pesan jebakan muncul di sini.</div>
+
+    <!-- Bar Loading Palsu untuk Jebakan Evelin -->
+    <div class="fake-loader" id="fakeLoader">
+      <div class="fake-bar" id="fakeBar"></div>
+      <div class="fake-pct" id="fakePct">0%</div>
+    </div>
+
+    <div class="modal-actions" id="mActions"></div>
+  </div>
+</div>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+const hpFill = document.getElementById('hpFill');
+const backBtn = document.getElementById('backBtn');
+const mainCard = document.getElementById('mainCard');
+const stickerTop = document.getElementById('stickerTop');
+const stickerSide = document.getElementById('stickerSide');
+
+const trapModal = document.getElementById('trapModal');
+const darknessVeil = document.getElementById('darknessVeil');
+const mBadge = document.getElementById('mBadge');
+const mEmoji = document.getElementById('mEmoji');
+const mTitle = document.getElementById('mTitle');
+const mText = document.getElementById('mText');
+const mActions = document.getElementById('mActions');
+const fakeLoader = document.getElementById('fakeLoader');
+const fakeBar = document.getElementById('fakeBar');
+const fakePct = document.getElementById('fakePct');
+
+let current = 0;
+let dodgeCount = 0;
+let loaderTimer = null;
+
+const stickers = [
+  ['LVL.99 PINJOL', 'NO EXIT!'],
+  ['LIMIT AMAN', 'EASYCASH GANG'],
+  ['AWAS GALAK!', 'RAMAS-RAMAS!'],
+  ['EXTROVERT MAX', 'EHH YOWWW!'],
+  ['BUFFERING 99%', 'SIPUT MODE'],
+  ['ANGGUNLY', 'MOOD SWING'],
+  ['SOFT SPOKEN', 'NO MARAH-MARAH'],
+  ['11 / 11 SOLID', 'GGWP CIRCLE!']
+];
+
+function updateDarkness(){
+  // Makin dalam slide-nya, hutan makin gelap gulita seperti kelakuan circle
+  const progress = current / (slides.length - 1);
+  const edgeAlpha = (0.25 + progress * 0.72).toFixed(2);
+  const centerAlpha = (progress * 0.55).toFixed(2);
+  const innerRadius = Math.max(8, 38 - progress * 30);
+  darknessVeil.style.background = `radial-gradient(circle at 50% 45%, rgba(2, 6, 4, ${centerAlpha}) ${innerRadius}%, rgba(1, 3, 2, ${edgeAlpha}) 100%)`;
+  document.body.style.backgroundColor = progress > 0.6 ? '#030805' : '#091810';
+}
+
+function updateUI(){
+  slides.forEach((s, i) => s.classList.toggle('active', i === current));
+  hpFill.style.width = ((current + 1) / slides.length * 100) + '%';
+  backBtn.disabled = current === 0;
+  stickerTop.textContent = stickers[current][0];
+  stickerSide.textContent = stickers[current][1];
+  mainCard.style.transform = `rotate(${current % 2 === 0 ? '0.7deg' : '-0.7deg'})`;
+  updateDarkness();
+}
+
+function toggleSecret(btn){
+  const box = btn.nextElementSibling;
+  box.classList.toggle('open');
+}
+
+function goBack(){
+  if(current > 0){
+    current--;
+    updateUI();
+  }
+}
+
+function nextSlide(){
+  if(current < slides.length - 1){
+    current++;
+    updateUI();
+  }
+}
+
+function shakeCard(){
+  mainCard.classList.add('shake');
+  setTimeout(() => mainCard.classList.remove('shake'), 450);
+}
+
+function closeModalAndNext(){
+  clearInterval(loaderTimer);
+  trapModal.classList.remove('show');
+  fakeLoader.classList.remove('show');
+  nextSlide();
+}
+
+function triggerTrap(idx){
+  shakeCard();
+  fakeLoader.classList.remove('show');
+  mActions.innerHTML = '';
+
+  if(idx === 0){
+    mBadge.textContent = 'POS RONDA HUTAN';
+    mEmoji.textContent = '🦉';
+    mTitle.textContent = 'BERHENTI DI TEMPAT!';
+    mText.textContent = 'Burung hantu penjaga gerbang mendeteksi aura belum mandi dan sisa kuota sekarat. Yakin masih mau masuk lebih dalam?';
+    mActions.innerHTML = `
+      <button class="go-btn alt-gold" onclick="closeModalAndNext()">GAS TEROBOS AJA ▶</button>
+    `;
+  } else if(idx === 1){
+    mBadge.textContent = 'SISTEM VERIFIKASI PINJOL';
+    mEmoji.textContent = '📸';
+    mTitle.textContent = 'CEKREK! KTP TERDETEKSI';
+    mText.textContent = 'Selamat! Wajahmu otomatis didaftarkan sebagai penjamin darurat limit Easycash & Kredivo milik Vairen bulan ini!';
+    mActions.innerHTML = `
+      <button class="go-btn alt-red" onclick="showSecondLayerTrap()">TOLAK PENJAMINAN ✖</button>
+    `;
+  } else if(idx === 2){
+    mBadge.textContent = 'PERINGATAN SUARA KERAS';
+    mEmoji.textContent = '📢';
+    mTitle.textContent = 'AWAS! MEIHWA MODE ON';
+    mText.textContent = 'Terdeteksi gelombang teriakan "RAMAS-RAMAS!" sebesar 120 desibel dari arah depan. Erika tetap diam seribu bahasa.';
+    mActions.innerHTML = `
+      <button class="go-btn" onclick="closeModalAndNext()">TUTUP TELINGA &amp; LANJUT ▶</button>
+    `;
+  } else if(idx === 3){
+    mBadge.textContent = 'RADAR EXTROVERT';
+    mEmoji.textContent = '👋';
+    mTitle.textContent = '"EHH YOWWW!"';
+    mText.textContent = 'Vairen barusan menyapa batu nisan, pohon beringin, dan tupai lewat. Sekarang giliran Riany yang mau dijahilin!';
+    mActions.innerHTML = `
+      <button class="go-btn alt-gold" onclick="closeModalAndNext()">BANTU SELAMATKAN RIANY ▶</button>
+    `;
+  } else if(idx === 4){
+    mBadge.textContent = 'SINKRONISASI OTAK EVELIN';
+    mEmoji.textContent = '🐌';
+    mTitle.textContent = 'SEDANG MEMPROSES LAWAKAN TIAN...';
+    mText.textContent = 'Harap bersabar, sinyal otak Evelin sedang berjalan 2 KB/detik di tengah hutan berkabut.';
+    fakeLoader.classList.add('show');
+    fakeBar.style.width = '0%';
+    fakePct.textContent = '0%';
+
+    let pct = 0;
+    clearInterval(loaderTimer);
+    loaderTimer = setInterval(() => {
+      if(pct < 99){
+        pct += Math.floor(Math.random() * 18) + 9;
+        if(pct > 99) pct = 99;
+        fakeBar.style.width = pct + '%';
+        fakePct.textContent = pct + '% (MACET)';
+      } else {
+        clearInterval(loaderTimer);
+        mTitle.textContent = 'ERROR 404: BARU NGEH!';
+        mText.textContent = 'Loading mentok di 99%! Vany udah ngakak dari tadi, Evelin baru nanya: "Eh tadi Tian ngomong apa?"';
+        mActions.innerHTML = `
+          <button class="go-btn" onclick="closeModalAndNext()">SKIP LOADING &amp; LANJUT ▶</button>
+        `;
+      }
+    }, 180);
+  } else if(idx === 5){
+    mBadge.textContent = 'ANOMALI CUACA HUTAN';
+    mEmoji.textContent = '🎭';
+    mTitle.textContent = 'MOOD CIA BERUBAH 3X!';
+    mText.textContent = 'Hutan mendadak hujan badai lalu cerah lagi dalam 2 detik mengikuti mood Cia. Untung Mutiara tetap berdiri anggunly.';
+    mActions.innerHTML = `
+      <button class="go-btn alt-gold" onclick="closeModalAndNext()">LANJUT DENGAN ANGGUN ▶</button>
+    `;
+  }
+
+  trapModal.classList.add('show');
+}
+
+function showSecondLayerTrap(){
+  shakeCard();
+  mBadge.textContent = 'AKSES DITOLAK';
+  mEmoji.textContent = '🤣';
+  mTitle.textContent = 'TOMBOL TOLAKNYA RUSAK!';
+  mText.textContent = 'Tenang aja, Vairen & tim Kredivo/SPayLater bayarnya nggak pernah telat kok. Aman sentosa!';
+  mActions.innerHTML = `
+    <button class="go-btn" onclick="closeModalAndNext()">FIUH, LANJUT KE HUTAN ▶</button>
+  `;
+}
+
+function handleRunaway(){
+  const btn = document.getElementById('runawayBtn');
+  const hint = document.getElementById('dodgeHint');
+  const msgs = [
+    'Eits meleset! Gabriel terlalu soft spoken buat ditangkap!',
+    'Wussh! Gagal lagi, aura gantengnya bikin tombol licin!',
+    'Sekali lagi coba, jangan emosi ya (Gabriel anti marah)!'
+  ];
+
+  if(dodgeCount < 3){
+    shakeCard();
+    const rx = (Math.random() * 120 - 60).toFixed(0);
+    const ry = (Math.random() * 26 - 13).toFixed(0);
+    btn.style.transform = `translate(${rx}px, ${ry}px)`;
+    hint.textContent = msgs[dodgeCount];
+    dodgeCount++;
+  } else {
+    btn.style.transform = 'translate(0, 0)';
+    hint.textContent = '';
+    dodgeCount = 0;
+    nextSlide();
+  }
+}
+
+function restartAll(){
+  current = 0;
+  dodgeCount = 0;
+  const btn = document.getElementById('runawayBtn');
+  const dHint = document.getElementById('dodgeHint');
+  if(btn) btn.style.transform = 'translate(0,0)';
+  if(dHint) dHint.textContent = '';
+  updateUI();
+}
+
+updateUI();
+</script>
+</body>
+</html>
